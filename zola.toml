@@ -52,6 +52,11 @@ url = "mailto:REPLACE_ME_WITH_EMAIL"
 
 # Footer link #2
 [[extra.footer.links]]
+label = "GitHub"
+url = "https://github.com/MallardLuna"
+
+# Footer link #3
+[[extra.footer.links]]
 label = "Source code"
 url = "https://github.com/MallardLuna/MallardLuna.com"
 
