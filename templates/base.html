@@ -86,7 +86,11 @@
     <meta name="twitter:image:alt" content="{{ config.extra.avatar.alt }}">
 
     <!-- Web-Identity -->
-    <title>{{ full_title }}</title>
+    <title>
+      {% block title %}
+        {{ full_title }}
+      {% endblock title %}
+    </title>
 
     {% if current_url %}
       <link rel="canonical" href="{{ current_url }}" />
