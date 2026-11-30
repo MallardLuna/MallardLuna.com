@@ -61,17 +61,17 @@ content = """
 It's my open-source, native (**NAOT!**) and cross-platform **NBT editor** written with **Avalonia**. It's my proudest open source work so far, as I've designed it to be **performant**, **modern**, and **cute**. I really hope to contribute to the Minecraft community with it!
 """
 
-[[projects]]
-title = "FlyWay Chat"
-badge = "hiatus"
-links = [
-  { url = "https://flyway.mallardluna.com", label = "Learn more ", hidden = "about FlyWay Chat" },
-  { url = "https://github.com/FlyWay-Chat", label = "See it on GitHub ", hidden = "(FlyWay Chat)" },
-]
-content = """
-It's my attempt at a real alternative to the **IM oligopoly**. What makes an alternative fall into this category? In my humble opinion, **ease of migration**. You can have the exact same features and UI as one of the big ones. You may be even better than them. But if you can't get your users to bring over their friends with them... well, they won't use your product.
-
-Communication is a **social skill**, and thus it requires agreement. You can't just switch platforms and force everyone else to do so as well. That's why these platforms become big monopolies. What's the point of switching platform, if nobody else does?
-
-But I think I've got the **secret sauce** that'd allow my idea to work, and that's why I'd like to revive this project!
-"""
+# [[projects]]
+# title = "FlyWay Chat"
+# badge = "hiatus"
+# links = [
+#   { url = "https://flyway.mallardluna.com", label = "Learn more ", hidden = "about FlyWay Chat" },
+#   { url = "https://github.com/FlyWay-Chat", label = "See it on GitHub ", hidden = "(FlyWay Chat)" },
+# ]
+# content = """
+# It's my attempt at a real alternative to the **IM oligopoly**. What makes an alternative fall into this category? In my humble opinion, **ease of migration**. You can have the exact same features and UI as one of the big ones. You may be even better than them. But if you can't get your users to bring over their friends with them... well, they won't use your product.
+#
+# Communication is a **social skill**, and thus it requires agreement. You can't just switch platforms and force everyone else to do so as well. That's why these platforms become big monopolies. What's the point of switching platform, if nobody else does?
+#
+# But I think I've got the **secret sauce** that'd allow my idea to work, and that's why I'd like to revive this project!
+# """
