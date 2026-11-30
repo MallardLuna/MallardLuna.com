@@ -18,12 +18,12 @@
   {% set blog = get_section(path="blog/_index.md") %}
   {% set pos = [i for i in range(end=blog.pages | length) if blog.pages[i].permalink == page.permalink] | first %}
   {% set blog_page = pos // blog.paginate_by + 1 %}
-  {% set back_url = blog.path ~ "page/" ~ blog_page ~ "/" if blog_page > 1 else blog.path %}
+  {% set back_url = blog.path ~ "page/" ~ blog_page ~ "/" if blog_page > 1 else "/" %}
 
   <main>
     <article>
       <header>
-        {{ <back url={back_url} label="My blog" /> }}
+        {{ <back url={back_url} label={'My blog (page ' ~ blog_page ~ ')' if blog_page > 1 else 'Home'} /> }}
 
         <section class="less-margin">
           <h1>{{ page.title }}</h1>
