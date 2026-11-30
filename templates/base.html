@@ -34,8 +34,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     {% set page_number = " - Page " ~ paginator.current_index if (paginator?.current_index or 1) > 1 else "" %}
-    {% set page_title = (page?.title or section?.title or config.title) ~ page_number %}
-    {% set full_title = config.title if page_title == config.title else page_title ~ " | " ~ config.title %}
+    {% set page_title = (page?.title or section?.title or "Home") ~ page_number %}
+    {% set full_title = page_title ~ " | " ~ config.title %}
 
     {% set summary_text = (page.summary | striptags | trim | truncate(length=160)) if page?.summary else "" %}
     {% set page_description = page?.description or summary_text or section?.description or config.description %}
