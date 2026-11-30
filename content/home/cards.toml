@@ -13,6 +13,8 @@
 #  This Source Code Form is "Incompatible With Secondary Licenses", as
 #  defined by the Mozilla Public License, v. 2.0.
 
+# Cards definition
+
 [[cards]]
 title = "About me"
 content = """
@@ -44,6 +46,10 @@ Your support, whether it's by **spreading the word** or by **sponsoring me** thr
 **So if you're here, I'm already deeply grateful. Thank you for supporting independent, small developers!**
 """
 
+# Lists definition
+
+# Projects
+
 [[projects]]
 title = "NBTLoupe"
 badge = "active"
@@ -54,7 +60,6 @@ links = [
 content = """
 It's my open-source, native (**NAOT!**) and cross-platform **NBT editor** written with **Avalonia**. It's my proudest open source work so far, as I've designed it to be **performant**, **modern**, and **cute**. I really hope to contribute to the Minecraft community with it!
 """
-
 
 [[projects]]
 title = "FlyWay Chat"
