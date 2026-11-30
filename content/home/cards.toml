@@ -65,6 +65,20 @@ It's my proudest open source work so far, as I've designed it to be **performant
 I really hope to contribute to the **Minecraft community** with it!
 """
 
+[[projects]]
+title = "MallardLuna.com"
+badge = "active"
+links = [
+  { url = "https://github.com/MallardLuna/MallardLuna.com", label = "See it on GitHub ", hidden = "(MallardLuna.com)" },
+]
+content = """
+It's the **website** you're looking at right now! As a fun fact, its initial design is **many years old** by now! A couple of things changed from that original concept, but its main idea (**pastel pink floaty cards**) is still here!
+
+I also hoped back then for it to be **modular**, which would have allowed me to easily reuse its components in **all of my websites** (retaining a **consistent identity**).
+
+I've finally made this a reality with the help of **Zola**, and I can't wait to bring my **other projects** into this **family**!
+"""
+
 # [[projects]]
 # title = "FlyWay Chat"
 # badge = "hiatus"
