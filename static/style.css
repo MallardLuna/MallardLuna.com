@@ -1,0 +1,388 @@
+/*!
+ *  SPDX-FileCopyrightText: 2026 MallardLuna
+ *  SPDX-License-Identifier: MPL-2.0-no-copyleft-exception
+ *
+ *  Copyright (c) 2026 MallardLuna
+ *
+ *  This Source Code Form is subject to the terms of the Mozilla Public
+ *  License, v. 2.0. If a copy of the MPL was not distributed with this
+ *  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ *  This Source Code Form is "Incompatible With Secondary Licenses", as
+ *  defined by the Mozilla Public License, v. 2.0.
+ */
+
+/* Root */
+
+/* From https://www.a11yproject.com/posts/how-to-hide-content */
+.visually-hidden {
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+}
+
+:root {
+    color-scheme: light dark;
+
+    /* These colours are my own. */
+    --background: light-dark(#FFFAFB, #1F1416);
+    --card: light-dark(#FFE5EA, #2E1F21);
+    --card-border: light-dark(#FFCCD6, #743E47);
+    --foreground: light-dark(#402726, #EBE0E2);
+    --foreground-soft: light-dark(#7A5352, #D6C2C5);
+    --accent: light-dark(#BF4440, #E6B3BB);
+    --accent-dark: light-dark(#993633, #D98C99);
+
+    /* And these come from Catppuccin */
+    --status-active-background: light-dark(#A6E3A1, #1B2E1E);
+    --status-active-foreground: light-dark(#1D4913, #A6E3A1);
+    --status-active-border: light-dark(#40A02B, #40A02B);
+    --status-hiatus-background: light-dark(#F9E2AF, #362917);
+    --status-hiatus-foreground: light-dark(#633F0D, #F9E2AF);
+    --status-hiatus-border: light-dark(#DF8E1D, #DF8E1D);
+}
+
+body {
+    margin: 0;
+    padding: 64px 24px;
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: "Lexend", sans-serif;
+    text-align: justify;
+    text-wrap: pretty;
+    hyphens: auto;
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+/* Generic */
+
+section,
+article {
+    margin-bottom: 48px;
+}
+
+section.less-margin {
+    margin-bottom: 16px;
+}
+
+.subsection,
+.giallo {
+    padding: 16px 24px;
+    background-color: var(--card);
+    border: 2px solid var(--card-border);
+    border-radius: 24px;
+}
+
+h1 {
+    margin: 0 0 8px;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+h2 {
+    margin: 0 0 16px;
+    color: var(--accent);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+h3 {
+    margin: 0;
+    font-size: 16px;
+}
+
+p {
+    margin: 0 0 16px;
+}
+
+p:last-child {
+    margin-bottom: 0;
+}
+
+a {
+    color: var(--accent-dark);
+    border-bottom: 2px solid var(--card-border);
+    transition: border-color 0.2s ease;
+    text-decoration: none;
+}
+
+a:hover {
+    border-bottom-color: var(--accent-dark);
+}
+
+b,
+strong {
+    font-weight: 600;
+}
+
+/* Back arrow */
+
+.back {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    position: absolute;
+    top: 24px;
+    left: 24px;
+    color: var(--foreground-soft);
+    border-bottom: none;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.back svg {
+    transition: transform 0.2s ease;
+}
+
+.back:hover {
+    color: var(--accent-dark);
+}
+
+.back:hover svg {
+    transform: translateX(-4px);
+}
+
+/* Header */
+
+header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+header .avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 96px;
+    height: 96px;
+    position: relative;
+    margin-bottom: 24px;
+    background-color: var(--card);
+    border: 2px solid var(--card-border);
+    border-radius: 50%;
+}
+
+header .avatar span {
+    color: var(--accent-dark);
+    font-size: 32px;
+    font-weight: 700;
+}
+
+header .avatar img {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    color: transparent;
+    border-radius: 50%;
+    image-rendering: pixelated;
+}
+
+header p {
+    margin: 0;
+    color: var(--foreground-soft);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* List cards */
+
+.list-card .subsection {
+    margin-bottom: 16px;
+}
+
+.list-card .subsection .head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 8px;
+}
+
+.list-card .subsection .head .status {
+    padding: 4px 16px;
+    border-radius: 24px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.list-card .subsection .head .status.active {
+    background-color: var(--status-active-background);
+    color: var(--status-active-foreground);
+    border: 2px solid var(--status-active-border);
+}
+
+.list-card .subsection .head .status.hiatus {
+    background-color: var(--status-hiatus-background);
+    color: var(--status-hiatus-foreground);
+    border: 2px solid var(--status-hiatus-border);
+}
+
+.list-card .subsection p {
+    color: var(--foreground-soft);
+    font-size: 14px;
+}
+
+.list-card .subsection .links {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+}
+
+.list-card .subsection .links a {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.list-card .subsection .links a:only-child {
+    margin-left: auto;
+}
+
+.more-info {
+    color: var(--foreground-soft);
+    font-size: 14px;
+}
+
+.subsection + .more-info {
+    margin-top: 16px;
+}
+
+/* Footer */
+
+footer {
+    color: var(--foreground-soft);
+    font-size: 12px;
+}
+
+/* Blog */
+
+/* Pagination */
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--foreground-soft);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Articles */
+
+/* Headers */
+
+article :is(h2, h3, h4, h5, h6) {
+    margin: 32px 0 8px;
+}
+
+article :is(hr, h2, h3, h4, h5, h6) + :is(h2, h3, h4, h5, h6) {
+    margin-top: 0;
+}
+
+/* Lists */
+
+article :is(ul, ol) {
+    margin-bottom: 16px;
+    padding-left: 24px;
+}
+
+article li :is(ul, ol) {
+    margin: 8px 0 0;
+}
+
+article li + li {
+    margin-top: 8px;
+}
+
+/* HRs */
+
+article hr {
+    margin: 16px 0;
+    border: 1px solid var(--card-border);
+}
+
+/* Blockquotes */
+
+article blockquote {
+    margin: 0 0 16px;
+    padding: 8px 24px;
+    color: var(--foreground-soft);
+    border-left: 4px solid var(--card-border);
+}
+
+/* Code block */
+
+article .giallo {
+    overflow-x: auto;
+    margin: 0 0 16px;
+    background-color: var(--card) !important;
+}
+
+article .giallo-ln {
+    margin-right: 24px;
+}
+
+/* Inline code */
+
+article :not(.giallo) > code {
+    padding: 2px 4px;
+    background-color: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    font-size: 0.9em;
+}
+
+/* Images */
+
+article img {
+    max-width: 100%;
+}
+
+/* Tables */
+
+article table {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    overflow-x: auto;
+    margin-bottom: 16px;
+    border-spacing: 0;
+    border: 2px solid var(--card-border);
+    border-radius: 24px;
+    font-size: 14px;
+}
+
+/* Table rows */
+
+article th,
+article td {
+    padding: 8px 16px;
+    border-bottom: 1px solid var(--card-border);
+    text-align: left;
+}
+
+article th {
+    background-color: var(--card);
+    color: var(--accent);
+    font-weight: 700;
+}
+
+article tbody tr:last-child td {
+    border-bottom: none;
+}
+
+article tbody tr:nth-child(even) {
+    background-color: var(--card);
+}

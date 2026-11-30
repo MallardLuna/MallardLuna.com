@@ -1,0 +1,56 @@
+{#
+#  SPDX-FileCopyrightText: 2026 MallardLuna
+#  SPDX-License-Identifier: MPL-2.0-no-copyleft-exception
+#
+#  Copyright (c) 2026 MallardLuna
+#
+#  This Source Code Form is subject to the terms of the Mozilla Public
+#  License, v. 2.0. If a copy of the MPL was not distributed with this
+#  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+#
+#  This Source Code Form is "Incompatible With Secondary Licenses", as
+#  defined by the Mozilla Public License, v. 2.0.
+#}
+
+{% extends "base.html" %}
+{% block content %}
+  <main>
+    <header>
+      {{ <hero avatar={config.extra.avatar} title={config.extra.hero.title} subtitle={config.extra.hero.subtitle} /> }}
+    </header>
+
+    {% set data = load_data(path="content/home/cards.toml") %}
+    {% for card in data.cards %}
+      <section class="{{ 'list-card' if card.list else '' }}">
+        <h2>{{ card.title }}</h2>
+
+        {% if not card.list %}
+          {% <subsection> %}
+          {{ card.content | markdown | safe }}
+          {% </subsection> %}
+
+        {% elif card.list == "blog" %}
+          {% set blog = get_section(path="blog/_index.md") %}
+          {{ <post_list posts={blog.pages[:blog.paginate_by]} /> }}
+
+          {% if blog.pages | length > blog.paginate_by %}
+            <p class="more-info">
+              <a href="{{ blog.permalink }}page/2/">View older posts</a>
+            </p>
+          {% endif %}
+
+        {% else %}
+          {% for element in data[card.list] %}
+            {% <subsection title={element.title} badge={element.badge or ''} links={element.links or []}> %}
+            {{ element.content | markdown | safe }}
+            {% </subsection> %}
+          {% endfor %}
+        {% endif %}
+
+        {% if card.more_info %}
+          <p class="more-info">{{ card.more_info | markdown(inline=true) | safe }}</p>
+        {% endif %}
+      </section>
+    {% endfor %}
+  </main>
+{% endblock content %}

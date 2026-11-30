@@ -1,0 +1,24 @@
+{#
+#  SPDX-FileCopyrightText: 2026 MallardLuna
+#  SPDX-License-Identifier: MPL-2.0-no-copyleft-exception
+#
+#  Copyright (c) 2026 MallardLuna
+#
+#  This Source Code Form is subject to the terms of the Mozilla Public
+#  License, v. 2.0. If a copy of the MPL was not distributed with this
+#  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+#
+#  This Source Code Form is "Incompatible With Secondary Licenses", as
+#  defined by the Mozilla Public License, v. 2.0.
+#}
+
+{% extends "base.html" %}
+{% block content %}
+  <main>
+    <header>
+      {{ <back /> }}
+
+      {{ <hero avatar={config.extra.avatar} title="404: Page not found" subtitle="I'm sorry, but the page you're looking for either drifted somewhere else, or never existed at all!" /> }}
+    </header>
+  </main>
+{% endblock content %}

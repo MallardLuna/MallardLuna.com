@@ -1,0 +1,54 @@
+{#
+#  SPDX-FileCopyrightText: 2026 MallardLuna
+#  SPDX-License-Identifier: MPL-2.0-no-copyleft-exception
+#
+#  Copyright (c) 2026 MallardLuna
+#
+#  This Source Code Form is subject to the terms of the Mozilla Public
+#  License, v. 2.0. If a copy of the MPL was not distributed with this
+#  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+#
+#  This Source Code Form is "Incompatible With Secondary Licenses", as
+#  defined by the Mozilla Public License, v. 2.0.
+#}
+
+{% extends "base.html" %}
+
+{% block content %}
+  {% set blog = get_section(path="blog/_index.md") %}
+  {% set pos = [i for i in range(end=blog.pages | length) if blog.pages[i].permalink == page.permalink] | first %}
+  {% set blog_page = pos // blog.paginate_by + 1 %}
+  {% set back_url = blog.path ~ "page/" ~ blog_page ~ "/" if blog_page > 1 else blog.path %}
+
+  <main>
+    <article>
+      <header>
+        {{ <back url={back_url} label="My blog" /> }}
+
+        <section class="less-margin">
+          <h1>{{ page.title }}</h1>
+
+          <p>
+            {% if page.authors %}
+              by <b>{{ page.authors | join(sep=", ") }}</b> |
+            {% endif %}
+
+            {{ page.reading_time }} min read
+          </p>
+
+          <p>
+            <b>Published {{ <timestamp value={page.date} /> }}</b>
+
+            {% if page.updated %}
+              | Updated {{ <timestamp value={page.updated} /> }}
+            {% endif %}
+          </p>
+        </section>
+      </header>
+
+      <hr>
+
+      {{ page.content | safe }}
+    </article>
+  </main>
+{% endblock content %}

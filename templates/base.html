@@ -1,0 +1,147 @@
+{#
+#  SPDX-FileCopyrightText: 2026 MallardLuna
+#  SPDX-License-Identifier: MPL-2.0-no-copyleft-exception
+#
+#  Copyright (c) 2026 MallardLuna
+#
+#  This Source Code Form is subject to the terms of the Mozilla Public
+#  License, v. 2.0. If a copy of the MPL was not distributed with this
+#  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+#
+#  This Source Code Form is "Incompatible With Secondary Licenses", as
+#  defined by the Mozilla Public License, v. 2.0.
+#}
+
+<!DOCTYPE html>
+
+<!--!
+  SPDX-FileCopyrightText: 2026 MallardLuna
+  SPDX-License-Identifier: MPL-2.0-no-copyleft-exception
+
+  Copyright (c) 2026 MallardLuna
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  This Source Code Form is "Incompatible With Secondary Licenses", as
+  defined by the Mozilla Public License, v. 2.0.
+-->
+
+<html lang="{{ config.default_language }}">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    {% set page_number = " - Page " ~ paginator.current_index if (paginator?.current_index or 1) > 1 else "" %}
+    {% set page_title = (page?.title or section?.title or config.title) ~ page_number %}
+    {% set full_title = config.title if page_title == config.title else page_title ~ " | " ~ config.title %}
+
+    {% set summary_text = (page.summary | striptags | trim | truncate(length=160)) if page?.summary else "" %}
+    {% set page_description = page?.description or summary_text or section?.description or config.description %}
+
+    {% set page_author = page.authors | join(sep=", ") if page?.authors else config.author %}
+
+    {% set avatar_url = get_url(path=config.extra.avatar.url) %}
+
+    <!-- Meta-Identity -->
+    <meta name="author" content="{{ page_author }}">
+    <meta name="description" content="{{ page_description }}">
+    <meta name="theme-color"
+          content="#FFCCD6"
+          media="(prefers-color-scheme: light)">
+    <meta name="theme-color"
+          content="#743E47"
+          media="(prefers-color-scheme: dark)">
+
+    <!-- Article-Identity -->
+    {% if page %}
+      <meta property="article:published_time" content="{{ page.date }}">
+
+      {% if page.updated %}
+        <meta property="article:modified_time" content="{{ page.updated }}">
+      {% endif %}
+    {% endif %}
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="{{ page_title }}">
+    <meta property="og:site_name" content="{{ config.title }}">
+    <meta property="og:locale"
+          content="{{ config.default_language | replace(from="-", to="_") }}">
+    <meta property="og:description" content="{{ page_description }}">
+    <meta property="og:image" content="{{ avatar_url }}">
+    <meta property="og:image:alt" content="{{ config.extra.avatar.alt }}">
+
+    {% if current_url %}
+      <meta property="og:url" content="{{ current_url }}">
+    {% endif %}
+
+    <meta property="og:type" content="{{ 'article' if page else 'website' }}">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="{{ page_title }}">
+    <meta name="twitter:description" content="{{ page_description }}">
+    <meta name="twitter:image" content="{{ avatar_url }}">
+    <meta name="twitter:image:alt" content="{{ config.extra.avatar.alt }}">
+
+    <!-- Web-Identity -->
+    <title>{{ full_title }}</title>
+
+    {% if current_url %}
+      <link rel="canonical" href="{{ current_url }}" />
+    {% endif %}
+
+    <link rel="icon" href="{{ avatar_url }}" type="image/png" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap"
+          rel="stylesheet">
+
+    <!-- RSS -->
+    <link rel="alternate"
+          type="application/atom+xml"
+          title="{{ config.title }}"
+          href="{{ get_url(path='atom.xml') }}">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ get_url(path='style.css') }}">
+  </head>
+
+  <body>
+    <div class="container">
+      {% block content %}
+      {% endblock content %}
+
+      <footer>
+        {% if config.extra.footer?.links %}
+          <p>
+            {% for link in config.extra.footer.links %}
+              <a href="{{ link.url }}">{{ link.label }}</a>
+
+              {% if not loop.last %}
+                -
+              {% endif %}
+            {% endfor %}
+          </p>
+        {% endif %}
+
+        {% if config.extra.footer?.licenses %}
+          <p>
+            {% if config.extra.footer.licenses.code %}
+              Source code licensed under the
+              <a href="{{ config.extra.footer.licenses.code.url }}">{{ config.extra.footer.licenses.code.label }}</a>.
+            {% endif %}
+
+            {% if config.extra.footer.licenses.content %}
+              Content licensed under the
+              <a href="{{ config.extra.footer.licenses.content.url }}">{{ config.extra.footer.licenses.content.label }}</a>.
+            {% endif %}
+          </p>
+        {% endif %}
+      </footer>
+    </div>
+  </body>
+</html>

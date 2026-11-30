@@ -1,0 +1,42 @@
+{#
+#  SPDX-FileCopyrightText: 2026 MallardLuna
+#  SPDX-License-Identifier: MPL-2.0-no-copyleft-exception
+#
+#  Copyright (c) 2026 MallardLuna
+#
+#  This Source Code Form is subject to the terms of the Mozilla Public
+#  License, v. 2.0. If a copy of the MPL was not distributed with this
+#  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+#
+#  This Source Code Form is "Incompatible With Secondary Licenses", as
+#  defined by the Mozilla Public License, v. 2.0.
+#}
+
+{% extends "base.html" %}
+{% block content %}
+  <main>
+    <header>
+      {{ <back /> }}
+    </header>
+
+    <section class="list-card">
+      <h2>{{ section.title }}</h2>
+
+      {{ <post_list posts={paginator.pages} /> }}
+
+      {% if paginator.number_pagers > 1 %}
+        <nav class="pagination" aria-label="Pagination">
+          {% if paginator.previous %}
+            <a href="{{ paginator.previous }}">Newer</a>
+          {% endif %}
+
+          <span>Page {{ paginator.current_index }} of {{ paginator.number_pagers }}</span>
+
+          {% if paginator.next %}
+            <a href="{{ paginator.next }}">Older</a>
+          {% endif %}
+        </nav>
+      {% endif %}
+    </section>
+  </main>
+{% endblock content %}

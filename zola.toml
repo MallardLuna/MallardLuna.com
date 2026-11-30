@@ -1,0 +1,66 @@
+#  SPDX-FileCopyrightText: 2026 MallardLuna
+#  SPDX-License-Identifier: MPL-2.0-no-copyleft-exception AND CC-BY-NC-ND-4.0
+#
+#  The overall structure of this file (including keys) are licensed under the MPL 2.0 with Exhibit B.
+#  The values themselves are licensed under the CC BY-NC-ND 4.0, except for generic ones (like default options).
+#
+#  Copyright (c) 2026 MallardLuna
+#
+#  This Source Code Form is subject to the terms of the Mozilla Public
+#  License, v. 2.0. If a copy of the MPL was not distributed with this
+#  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+#
+#  This Source Code Form is "Incompatible With Secondary Licenses", as
+#  defined by the Mozilla Public License, v. 2.0.
+
+
+# Base settings
+
+# Identity
+base_url = "https://mallardluna.com"
+default_language = "en-GB"
+author = "MallardLuna"
+title = "MallardLuna"
+description = "Hi, I'm Luna! I'm a hobbyist developer, and a student at the FCEN-UBA. I'm also the creator of open-source projects like NBTLoupe!"
+
+# RSS
+generate_feeds = true
+
+# Code
+[markdown.highlighting]
+light_theme = "catppuccin-latte"
+dark_theme = "catppuccin-mocha"
+
+
+# Custom settings
+
+# Avatar
+[extra.avatar]
+url = "/assets/avatar.png"
+alt = "MallardLuna's avatar"
+initials = "ML"
+
+# Hero
+[extra.hero]
+title = "Hi, I'm Luna!"
+subtitle = "Though you might know me as MallardLuna!"
+
+# Footer link #1
+[[extra.footer.links]]
+label = "REPLACE_ME_WITH_EMAIL"
+url = "mailto:REPLACE_ME_WITH_EMAIL"
+
+# Footer link #2
+[[extra.footer.links]]
+label = "Source code"
+url = "https://github.com/MallardLuna/MallardLuna.com"
+
+# Source code license
+[extra.footer.licenses.code]
+label = "MPL 2.0 with Exhibit B"
+url = "https://mozilla.org/MPL/2.0/"
+
+# Content license
+[extra.footer.licenses.content]
+label = "CC BY-NC-ND 4.0"
+url = "https://creativecommons.org/licenses/by-nc-nd/4.0/"

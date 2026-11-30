@@ -1,0 +1,21 @@
+{#
+#  SPDX-FileCopyrightText: 2026 MallardLuna
+#  SPDX-License-Identifier: MPL-2.0-no-copyleft-exception
+#
+#  Copyright (c) 2026 MallardLuna
+#
+#  This Source Code Form is subject to the terms of the Mozilla Public
+#  License, v. 2.0. If a copy of the MPL was not distributed with this
+#  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+#
+#  This Source Code Form is "Incompatible With Secondary Licenses", as
+#  defined by the Mozilla Public License, v. 2.0.
+#}
+
+{% component post_list(posts) %}
+  {% for post in posts %}
+    {% <subsection title={post.title} read_more={post.permalink}> %}
+    {{ (post.summary or "<p>No summary yet.</p>") | safe }}
+    {% </subsection> %}
+  {% endfor %}
+{% endcomponent post_list %}

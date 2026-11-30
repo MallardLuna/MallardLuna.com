@@ -1,0 +1,47 @@
+{#
+#  SPDX-FileCopyrightText: 2026 MallardLuna
+#  SPDX-License-Identifier: MPL-2.0-no-copyleft-exception
+#
+#  Copyright (c) 2026 MallardLuna
+#
+#  This Source Code Form is subject to the terms of the Mozilla Public
+#  License, v. 2.0. If a copy of the MPL was not distributed with this
+#  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+#
+#  This Source Code Form is "Incompatible With Secondary Licenses", as
+#  defined by the Mozilla Public License, v. 2.0.
+#}
+
+{% component subsection(title = "", badge = "", links = [], read_more = "") %}
+  <div class="subsection">
+    {% if title %}
+      <div class="head">
+        <h3>{{ title }}</h3>
+
+        {% if badge %}
+          <span class="status {{ badge }}">{{ badge }}</span>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {{ body }}
+
+    {% if links or read_more %}
+      <div class="links">
+        {% if read_more %}
+          <a href="{{ read_more }}">Read more
+            <span class="visually-hidden">of {{ title }}</span>
+          </a>
+        {% endif %}
+
+        {% for link in links %}
+          <a href="{{ link.url }}">{{ link.label }}
+            {% if link.hidden %}
+              <span class="visually-hidden">{{ link.hidden }}</span>
+            {% endif %}
+          </a>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+{% endcomponent subsection %}
