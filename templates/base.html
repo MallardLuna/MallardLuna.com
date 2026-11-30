@@ -76,7 +76,7 @@
       <meta property="og:url" content="{{ current_url }}">
     {% endif %}
 
-    <meta property="og:type" content="{{ 'article' if page else 'website' }}">
+    <meta property="og:type" content="{{ "article" if page else "website" }}">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary">
@@ -104,10 +104,10 @@
     <link rel="alternate"
           type="application/atom+xml"
           title="{{ config.title }}"
-          href="{{ get_url(path='atom.xml') }}">
+          href="{{ get_url(path="atom.xml") }}">
 
     <!-- CSS -->
-    <link rel="stylesheet" href="{{ get_url(path='style.css') }}">
+    <link rel="stylesheet" href="{{ get_url(path="style.css") }}">
   </head>
 
   <body>

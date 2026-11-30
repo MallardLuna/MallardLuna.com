@@ -23,7 +23,7 @@
   <main>
     <article>
       <header>
-        {{ <back url={back_url} label={'My blog (page ' ~ blog_page ~ ')' if blog_page > 1 else 'Home'} /> }}
+        {{ <back url={back_url} label={"My blog (page " ~ blog_page ~ ")" if blog_page > 1 else "Home"} /> }}
 
         <section class="less-margin">
           <h1>{{ page.title }}</h1>
