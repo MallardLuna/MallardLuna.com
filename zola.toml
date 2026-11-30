@@ -21,7 +21,7 @@ base_url = "https://mallardluna.com"
 default_language = "en-GB"
 author = "MallardLuna"
 title = "MallardLuna"
-description = "Hi, I'm Luna! I'm a hobbyist developer, a student at the FCEN-UBA, and the mind behind open-source projects like NBTLoupe!"
+description = "Hi, I'm Luna! I'm a hobbyist developer, an amateur pixel artist, and the mind behind open-source projects like NBTLoupe!"
 
 # RSS
 generate_feeds = true
