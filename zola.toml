@@ -34,6 +34,10 @@ dark_theme = "catppuccin-mocha"
 
 # Custom settings
 
+# Title tagline
+[extra]
+tagline = "My personal website!"
+
 # Avatar
 [extra.avatar]
 url = "/assets/avatar.png"

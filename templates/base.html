@@ -34,8 +34,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     {% set page_number = " - Page " ~ paginator.current_index if (paginator?.current_index or 1) > 1 else "" %}
-    {% set page_title = (page?.title or section?.title or "Home") ~ page_number %}
-    {% set full_title = page_title ~ " | " ~ config.title %}
+    {% set page_title = page?.title or section?.title %}
+    {% set tagline = ": " ~ config.extra.tagline if config.extra?.tagline else "" %}
+    {% set full_title = (page_title ~ page_number ~ " | " ~ config.title) if page_title else (config.title ~ tagline) %}
 
     {% set summary_text = (page.summary | striptags | trim | truncate(length=160)) if page?.summary else "" %}
     {% set page_description = page?.description or summary_text or section?.description or config.description %}
@@ -64,7 +65,10 @@
     {% endif %}
 
     <!-- Open Graph -->
-    <meta property="og:title" content="{{ page_title }}">
+    {% if page_title %}
+      <meta property="og:title" content="{{ page_title }}">
+    {% endif %}
+
     <meta property="og:site_name" content="{{ config.title }}">
     <meta property="og:locale"
           content="{{ config.default_language | replace(from="-", to="_") }}">
@@ -79,8 +83,11 @@
     <meta property="og:type" content="{{ "article" if page else "website" }}">
 
     <!-- Twitter -->
+    {% if page_title %}
+      <meta name="twitter:title" content="{{ page_title }}">
+    {% endif %}
+
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="{{ page_title }}">
     <meta name="twitter:description" content="{{ page_description }}">
     <meta name="twitter:image" content="{{ avatar_url }}">
     <meta name="twitter:image:alt" content="{{ config.extra.avatar.alt }}">
