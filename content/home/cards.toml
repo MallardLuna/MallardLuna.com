@@ -17,6 +17,7 @@
 
 [[cards]]
 title = "About me"
+nosnippet = true
 content = """
 I'm a **hobbyist developer**, an **amateur pixel artist**, and a **student at the FCEN-UBA**. Currently, most of my public activity revolves around Minecraft, but I also have a lot of other interesting projects in hiatus!
 

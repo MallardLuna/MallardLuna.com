@@ -21,7 +21,8 @@
 
     {% set data = load_data(path="content/home/cards.toml") %}
     {% for card in data.cards %}
-      <section class="{{ "list-card" if card.list else "" }}">
+      <section class="{{ "list-card" if card.list else "" }}"
+               {{ "data-nosnippet" if card.nosnippet else "" }}>
         <h2>{{ card.title }}</h2>
 
         {% if not card.list %}
