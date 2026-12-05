@@ -65,10 +65,7 @@
     {% endif %}
 
     <!-- Open Graph -->
-    {% if page_title %}
-      <meta property="og:title" content="{{ page_title }}">
-    {% endif %}
-
+    <meta property="og:title" content="{{ page_title or full_title }}">
     <meta property="og:site_name" content="{{ config.title }}">
     <meta property="og:locale"
           content="{{ config.default_language | replace(from="-", to="_") }}">
@@ -83,11 +80,8 @@
     <meta property="og:type" content="{{ "article" if page else "website" }}">
 
     <!-- Twitter -->
-    {% if page_title %}
-      <meta name="twitter:title" content="{{ page_title }}">
-    {% endif %}
-
     <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="{{ page_title or full_title }}">
     <meta name="twitter:description" content="{{ page_description }}">
     <meta name="twitter:image" content="{{ avatar_url }}">
     <meta name="twitter:image:alt" content="{{ config.extra.avatar.alt }}">
