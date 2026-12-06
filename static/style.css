@@ -48,7 +48,7 @@
 
 body {
     margin: 0;
-    padding: 64px 24px;
+    padding: 4rem 1.5rem;
     background-color: var(--background);
     color: var(--foreground);
     font-family: "Lexend", sans-serif;
@@ -59,7 +59,7 @@ body {
 }
 
 .container {
-    max-width: 640px;
+    max-width: 40rem;
     margin: 0 auto;
 }
 
@@ -67,41 +67,41 @@ body {
 
 section,
 article {
-    margin-bottom: 48px;
+    margin-bottom: 3rem;
 }
 
 section.less-margin {
-    margin-bottom: 16px;
+    margin-bottom: 1rem;
 }
 
 .subsection,
 .giallo {
-    padding: 16px 24px;
+    padding: 1rem 1.5rem;
     background-color: var(--card);
     border: 2px solid var(--card-border);
-    border-radius: 24px;
+    border-radius: 1.5rem;
 }
 
 h1 {
-    margin: 0 0 8px;
-    font-size: 24px;
+    margin: 0 0 0.5rem;
+    font-size: 1.5rem;
     font-weight: 800;
 }
 
 h2 {
-    margin: 0 0 16px;
+    margin: 0 0 1rem;
     color: var(--accent);
-    font-size: 16px;
+    font-size: 1rem;
     font-weight: 700;
 }
 
 h3 {
     margin: 0;
-    font-size: 16px;
+    font-size: 1rem;
 }
 
 p {
-    margin: 0 0 16px;
+    margin: 0 0 1rem;
 }
 
 p:last-child {
@@ -129,17 +129,19 @@ strong {
 .back {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 0.25rem;
     position: absolute;
-    top: 24px;
-    left: 24px;
+    top: 1.5rem;
+    left: 1.5rem;
     color: var(--foreground-soft);
     border-bottom: none;
-    font-size: 12px;
+    font-size: 0.75rem;
     font-weight: 700;
 }
 
 .back svg {
+    width: 1rem;
+    height: 1rem;
     transition: transform 0.2s ease;
 }
 
@@ -148,7 +150,7 @@ strong {
 }
 
 .back:hover svg {
-    transform: translateX(-4px);
+    transform: translateX(-0.25rem);
 }
 
 /* Header */
@@ -164,10 +166,10 @@ header .avatar {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 96px;
-    height: 96px;
+    width: 6rem;
+    height: 6rem;
     position: relative;
-    margin-bottom: 24px;
+    margin-bottom: 1.5rem;
     background-color: var(--card);
     border: 2px solid var(--card-border);
     border-radius: 50%;
@@ -175,7 +177,7 @@ header .avatar {
 
 header .avatar span {
     color: var(--accent-dark);
-    font-size: 32px;
+    font-size: 2rem;
     font-weight: 700;
 }
 
@@ -191,14 +193,14 @@ header .avatar img {
 header p {
     margin: 0;
     color: var(--foreground-soft);
-    font-size: 12px;
+    font-size: 0.75rem;
     font-weight: 500;
 }
 
 /* List cards */
 
 .list-card .subsection {
-    margin-bottom: 16px;
+    margin-bottom: 1rem;
 }
 
 .list-card .subsection .head {
@@ -206,14 +208,14 @@ header p {
     align-items: baseline;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 16px;
-    margin-bottom: 8px;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
 }
 
 .list-card .subsection .head .status {
-    padding: 4px 16px;
-    border-radius: 24px;
-    font-size: 12px;
+    padding: 0.25rem 1rem;
+    border-radius: 1.5rem;
+    font-size: 0.75rem;
     font-weight: 700;
     white-space: nowrap;
 }
@@ -232,17 +234,17 @@ header p {
 
 .list-card .subsection p {
     color: var(--foreground-soft);
-    font-size: 14px;
+    font-size: 0.875rem;
 }
 
 .list-card .subsection .links {
     display: flex;
     justify-content: space-between;
-    margin-top: 8px;
+    margin-top: 0.5rem;
 }
 
 .list-card .subsection .links a {
-    font-size: 12px;
+    font-size: 0.75rem;
     font-weight: 700;
 }
 
@@ -252,18 +254,18 @@ header p {
 
 .more-info {
     color: var(--foreground-soft);
-    font-size: 14px;
+    font-size: 0.875rem;
 }
 
 .subsection + .more-info {
-    margin-top: 16px;
+    margin-top: 1rem;
 }
 
 /* Footer */
 
 footer {
     color: var(--foreground-soft);
-    font-size: 12px;
+    font-size: 0.75rem;
 }
 
 /* Blog */
@@ -275,7 +277,7 @@ footer {
     align-items: center;
     justify-content: space-between;
     color: var(--foreground-soft);
-    font-size: 12px;
+    font-size: 0.75rem;
     font-weight: 700;
 }
 
@@ -284,7 +286,7 @@ footer {
 /* Headers */
 
 article :is(h2, h3, h4, h5, h6) {
-    margin: 32px 0 8px;
+    margin: 2rem 0 0.5rem;
 }
 
 article :is(hr, h2, h3, h4, h5, h6) + :is(h2, h3, h4, h5, h6) {
@@ -294,30 +296,30 @@ article :is(hr, h2, h3, h4, h5, h6) + :is(h2, h3, h4, h5, h6) {
 /* Lists */
 
 article :is(ul, ol) {
-    margin-bottom: 16px;
-    padding-left: 24px;
+    margin-bottom: 1rem;
+    padding-left: 1.5rem;
 }
 
 article li :is(ul, ol) {
-    margin: 8px 0 0;
+    margin: 0.5rem 0 0;
 }
 
 article li + li {
-    margin-top: 8px;
+    margin-top: 0.5rem;
 }
 
 /* HRs */
 
 article hr {
-    margin: 16px 0;
+    margin: 1rem 0;
     border: 1px solid var(--card-border);
 }
 
 /* Blockquotes */
 
 article blockquote {
-    margin: 0 0 16px;
-    padding: 8px 24px;
+    margin: 0 0 1rem;
+    padding: 0.5rem 1.5rem;
     color: var(--foreground-soft);
     border-left: 4px solid var(--card-border);
 }
@@ -326,21 +328,21 @@ article blockquote {
 
 article .giallo {
     overflow-x: auto;
-    margin: 0 0 16px;
+    margin: 0 0 1rem;
     background-color: var(--card) !important;
 }
 
 article .giallo-ln {
-    margin-right: 24px;
+    margin-right: 1.5rem;
 }
 
 /* Inline code */
 
 article :not(.giallo) > code {
-    padding: 2px 4px;
+    padding: 0.125rem 0.25rem;
     background-color: var(--card);
     border: 1px solid var(--card-border);
-    border-radius: 8px;
+    border-radius: 0.5rem;
     font-size: 0.9em;
 }
 
@@ -357,18 +359,18 @@ article table {
     width: max-content;
     max-width: 100%;
     overflow-x: auto;
-    margin-bottom: 16px;
+    margin-bottom: 1rem;
     border-spacing: 0;
     border: 2px solid var(--card-border);
-    border-radius: 24px;
-    font-size: 14px;
+    border-radius: 1.5rem;
+    font-size: 0.875rem;
 }
 
 /* Table rows */
 
 article th,
 article td {
-    padding: 8px 16px;
+    padding: 0.5rem 1rem;
     border-bottom: 1px solid var(--card-border);
     text-align: left;
 }
