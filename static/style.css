@@ -78,7 +78,7 @@ section.less-margin {
 .giallo {
     padding: 1rem 1.5rem;
     background-color: var(--card);
-    border: 2px solid var(--card-border);
+    border: 0.125rem solid var(--card-border);
     border-radius: 1.5rem;
 }
 
@@ -110,7 +110,7 @@ p:last-child {
 
 a {
     color: var(--accent-dark);
-    border-bottom: 2px solid var(--card-border);
+    border-bottom: 0.125rem solid var(--card-border);
     transition: border-color 0.2s ease;
     text-decoration: none;
 }
@@ -171,7 +171,7 @@ header .avatar {
     position: relative;
     margin-bottom: 1.5rem;
     background-color: var(--card);
-    border: 2px solid var(--card-border);
+    border: 0.125rem solid var(--card-border);
     border-radius: 50%;
 }
 
@@ -223,13 +223,13 @@ header p {
 .list-card .subsection .head .status.active {
     background-color: var(--status-active-background);
     color: var(--status-active-foreground);
-    border: 2px solid var(--status-active-border);
+    border: 0.125rem solid var(--status-active-border);
 }
 
 .list-card .subsection .head .status.hiatus {
     background-color: var(--status-hiatus-background);
     color: var(--status-hiatus-foreground);
-    border: 2px solid var(--status-hiatus-border);
+    border: 0.125rem solid var(--status-hiatus-border);
 }
 
 .list-card .subsection p {
@@ -312,7 +312,7 @@ article li + li {
 
 article hr {
     margin: 1rem 0;
-    border: 1px solid var(--card-border);
+    border: 0.0625rem solid var(--card-border);
 }
 
 /* Blockquotes */
@@ -321,7 +321,7 @@ article blockquote {
     margin: 0 0 1rem;
     padding: 0.5rem 1.5rem;
     color: var(--foreground-soft);
-    border-left: 4px solid var(--card-border);
+    border-left: var(--border-thicker) solid var(--card-border);
 }
 
 /* Code block */
@@ -341,7 +341,7 @@ article .giallo-ln {
 article :not(.giallo) > code {
     padding: 0.125rem 0.25rem;
     background-color: var(--card);
-    border: 1px solid var(--card-border);
+    border: 0.0625rem solid var(--card-border);
     border-radius: 0.5rem;
     font-size: 0.9em;
 }
@@ -361,7 +361,7 @@ article table {
     overflow-x: auto;
     margin-bottom: 1rem;
     border-spacing: 0;
-    border: 2px solid var(--card-border);
+    border: 0.125rem solid var(--card-border);
     border-radius: 1.5rem;
     font-size: 0.875rem;
 }
@@ -371,7 +371,7 @@ article table {
 article th,
 article td {
     padding: 0.5rem 1rem;
-    border-bottom: 1px solid var(--card-border);
+    border-bottom: 0.0625rem solid var(--card-border);
     text-align: left;
 }
 
