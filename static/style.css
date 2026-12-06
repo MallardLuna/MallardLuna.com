@@ -321,7 +321,7 @@ article blockquote {
     margin: 0 0 1rem;
     padding: 0.5rem 1.5rem;
     color: var(--foreground-soft);
-    border-left: var(--border-thicker) solid var(--card-border);
+    border-left: 0.25rem solid var(--card-border);
 }
 
 /* Code block */
