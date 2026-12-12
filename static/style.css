@@ -220,6 +220,12 @@ header p {
     white-space: nowrap;
 }
 
+.list-card .subsection .head .status {
+    background-color: var(--card-border);
+    color: var(--foreground-soft);
+    border: 0.125rem solid var(--accent);
+}
+
 .list-card .subsection .head .status.active {
     background-color: var(--status-active-background);
     color: var(--status-active-foreground);

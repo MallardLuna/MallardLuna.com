@@ -14,7 +14,7 @@
 
 {% component post_list(posts) %}
   {% for post in posts %}
-    {% <subsection title={post.title} read_more={post.permalink}> %}
+    {% <subsection title={post.title} read_more={post.permalink} badge={post.date}> %}
     {{ (post.summary or "<p>No summary yet.</p>") | safe }}
     {% </subsection> %}
   {% endfor %}
